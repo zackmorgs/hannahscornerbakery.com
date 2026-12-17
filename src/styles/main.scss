@@ -68,6 +68,10 @@ body {
   box-shadow: 0 0.25rem 0.333rem rgba(0, 0, 0, 0.1);
 }
 
+.hero {
+      border-bottom: 2px solid #f5efe4;
+}
+
 #home_hero {
   background-color: #fff8ec;
   background-image: repeating-linear-gradient(
@@ -418,7 +422,8 @@ body {
   padding-bottom: 1rem;
 }
 
-#contact_hero {
+#contact_hero,
+#where_hero {
   background-color: #fff8ec;
   background-image: repeating-linear-gradient(
     90deg,
@@ -440,13 +445,43 @@ body {
   font-size: 1.5rem;
 }
 
-#contact {
+#contact,
+#where {
   .content {
     max-width: 42rem;
     font-size: 1.25rem;
     line-height: 1.5;
     color: var(--brown);
     text-align: center;
+  }
+}
+
+#where {
+  h2 {
+    margin: 2rem 0 0;
+    font-size: 2rem;
+    color: hsl(16.67deg 84.91% 20.78%);
+  }
+
+  .contact-card h3 {
+    margin: 0.25rem 0 0;
+    font-size: 1.5rem;
+    color: hsl(16.67deg 84.91% 20.78%);
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  .btn {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+    color: #d9d9d9;
+  }
+
+  .where-note {
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
   }
 }
 

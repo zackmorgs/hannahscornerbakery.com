@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 const links = [
-  { to: "/", label: "Home", end: true },
+  { to: "/menu", label: "Menu" },
+  { to: "/where-to-buy", label: "Where to Buy" },
   { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
-  { to: "/shop", label: "Shop" },
+  { to: "/contact", label: "Contact" }
 ];
 
 const ring =

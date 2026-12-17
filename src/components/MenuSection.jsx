@@ -5,6 +5,39 @@ const PHOTO_DIR = "/img/products/";
 // Item `img` paths are relative to PHOTO_DIR; items without one aren't clickable.
 const categories = [
   {
+    name: "Cookies",
+    note: "$3 each · 3-pack $8 · $30 dozen",
+    img: "Cookies/CoconutChocolateChipCookie.avif",
+    items: [
+      { name: "Vanilla Chip", img: "Cookies/VanillaChipCookie.avif" },
+      { name: "Coconut Chocolate Chip", img: "Cookies/CoconutChocolateChipCookie.avif" },
+      { name: "M&M", img: "Cookies/M&MCookie.avif" },
+      { name: "Cranberry Orange Oatmeal", img: "Cookies/CranberryOrangeOatmealCookie.avif" },
+      { name: "Chocolate Peppermint Dipped", img: "Cookies/ChocolateDippedPeppermintCookie.avif", seasonal: true },
+    ],
+  },
+  {
+    name: "Pies",
+    note: "$8 mini · $24 full",
+    img: "Pies/ApplePies.avif",
+    items: [
+      { name: "Pumpkin" },
+      { name: "Dutch Apple", img: "Pies/ApplePie.avif" },
+      { name: "Cherry" },
+      { name: "Coconut Cream", img: "Pies/CoconutCreamPie.avif" },
+    ],
+  },
+  {
+    name: "Iced Rolls",
+    note: "$6 each · 6-pack $30",
+    img: "Iced Rolls/CinnamonRoll6-pack.avif",
+    items: [
+      { name: "Cinnamon", img: "Iced Rolls/CinnamonRoll6-pack.avif" },
+      { name: "Apple Cinnamon", img: "Iced Rolls/AppleCinnamonRoll.avif" },
+      { name: "Cranberry Orange", img: "Iced Rolls/CranberryOrangeRolls.avif", seasonal: true },
+    ],
+  },
+  {
     name: "Bagels",
     note: "2-pack $6 · 4-pack $10",
     img: "Bagels/JalapenoBagel2-pack.avif",
@@ -20,9 +53,9 @@ const categories = [
     note: "$4 single · 4-pack $12",
     img: "Muffins/BlueberryLemonMuffins.avif",
     items: [
-      { name: "Caramel Apple", img: "Muffins/CaramelAppleMuffin.avif", seasonal: true },
       { name: "Blueberry Lemon", img: "Muffins/BlueberryLemonMuffin.avif" },
       { name: "Double Chocolate" },
+      { name: "Caramel Apple", img: "Muffins/CaramelAppleMuffin.avif", seasonal: true },
       { name: "Cranberry Orange", seasonal: true },
     ],
   },
@@ -49,39 +82,6 @@ const categories = [
     ],
   },
   {
-    name: "Iced Rolls",
-    note: "$6 each · 6-pack $30",
-    img: "Iced Rolls/CinnamonRoll6-pack.avif",
-    items: [
-      { name: "Cinnamon", img: "Iced Rolls/CinnamonRoll6-pack.avif" },
-      { name: "Apple Cinnamon", img: "Iced Rolls/AppleCinnamonRoll.avif" },
-      { name: "Cranberry Orange", img: "Iced Rolls/CranberryOrangeRolls.avif", seasonal: true },
-    ],
-  },
-  {
-    name: "Pies",
-    note: "$8 mini · $24 full",
-    img: "Pies/ApplePies.avif",
-    items: [
-      { name: "Pumpkin" },
-      { name: "Dutch Apple", img: "Pies/ApplePie.avif" },
-      { name: "Cherry" },
-      { name: "Coconut Cream", img: "Pies/CoconutCreamPie.avif" },
-    ],
-  },
-  {
-    name: "Cookies",
-    note: "$3 each · 3-pack $8 · $30 dozen",
-    img: "Cookies/CookieBox.avif",
-    items: [
-      { name: "Vanilla Chip", img: "Cookies/VanillaChipCookie.avif" },
-      { name: "Coconut Chocolate Chip", img: "Cookies/CoconutChocolateChipCookie.avif" },
-      { name: "M&M", img: "Cookies/M&MCookie.avif" },
-      { name: "Chocolate Peppermint Dipped", img: "Cookies/ChocolateDippedPeppermintCookie.avif", seasonal: true },
-      { name: "Cranberry Orange Oatmeal", img: "Cookies/CranberryOrangeOatmealCookie.avif" },
-    ],
-  },
-  {
     name: "Other Desserts",
     img: "PumpkinRolls.avif",
     items: [{ name: "Pumpkin Roll", img: "PumpkinRolls.avif", price: "Slice $5 · Log $45" }],
@@ -90,7 +90,7 @@ const categories = [
 
 const photoUrl = (path) => encodeURI(PHOTO_DIR + path);
 
-export default function Menu() {
+export default function MenuSection() {
   const [selected, setSelected] = useState(null);
 
   useEffect(() => {

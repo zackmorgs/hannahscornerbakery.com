@@ -1,5 +1,5 @@
+import MenuSection from "../components/MenuSection";
 import { Link } from "react-router-dom";
-import Menu from "../components/Menu";
 
 export default function Home() {
   return (
@@ -14,10 +14,17 @@ export default function Home() {
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="1.25rem" width="1.25rem" fill="#3e8399"><path d="M13.41,11.41Q14,10.83 14,10q0-0.83-0.59-1.41T12,8T10.59,8.59T10,10t0.59,1.41T12,12t1.41-0.59ZM12,19.35q3.05-2.8 4.53-5.09Q18,11.98 18,10.2q0-2.73-1.74-4.46Q14.53,4 12,4T7.74,5.74Q6,7.47 6,10.2q0,1.78 1.48,4.06T12,19.35ZM12,22q-4.02-3.43-6.01-6.36T4,10.2Q4,6.45 6.41,4.22T12,2t5.59,2.22T20,10.2q0,2.5-1.99,5.44Q16.03,18.58 12,22Zm0-12Z" /></svg> Spokane, WA.
         </p>
         <nav id="hero_btns" className="mt-4 mb-4 flex-wrap">
-          <a href="#menu" className="btn btn-primary">
+          <a
+            href="#menu"
+            className="btn btn-primary"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             <svg className="mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="1 1 18 18" height="1.5rem" width="1.5rem" fill="currentColor"><path d="M5.5,18q-0.69,0-1.09-0.41T4,16.5v-2H3.25V13H4V10.75H3.25V9.25H4V7H3.25V5.5H4v-2Q4,2.81 4.41,2.41T5.5,2h9q0.69,0 1.09,0.41T16,3.5v13q0,0.69-0.41,1.09T14.5,18h-9Zm0-1.5h9V3.5h-9v2H6.25V7H5.5V9.25H6.25v1.5H5.5V13H6.25v1.5H5.5v2Zm0,0v-2V13V10.75V9.25V7V5.5v-2v13ZM8.12,14H9.25V10.67q0.5-0.13 0.8-0.52t0.3-0.92V6H9.6V8.99H9.04V6H8.29V9H7.75V6H7V9.23q0,0.52 0.31,0.92t0.8,0.52V14Zm4.13,0h1.13V6q-0.88,0-1.5,0.62T11.25,8.13v2.63h1V14Z" /></svg>
             <span>
-              Products
+              Menu
             </span>
           </a>
           <Link to="/contact" className="btn">
@@ -48,7 +55,7 @@ export default function Home() {
           </li>
         </ul>
       </header>
-      <Menu />
+      <MenuSection />
     </div>
   );
 }
